@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card data-card">
+        <div class="card-body">
+          <h5 class="card-title">GeoTIFF Report</h5>
+          <p class="text-muted mb-3">
+            Default file: <strong>{{ tiff_name }}</strong>
+          </p>
+          {% if tiff_note %}
+            <div class="alert alert-info">
+              {{ tiff_note }}
+            </div>
+          {% endif %}
+
+          {% if missing %}
+            <div class="alert alert-warning">
+              {{ error }} Upload a GeoTIFF in the Admin panel to continue.
+            </div>
+          {% elif error %}
+            <div class="alert alert-danger">
+              {{ error }}
+            </div>
+          {% else %}
+            <div class="table-responsive">
+              <table class="table table-sm align-middle">
+                <tbody>
+                  <tr>
+                    <th scope="row">CRS</th>
+                    <td>{{ metadata.crs }}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bounds</th>
+                    <td>
+                      Left: {{ metadata.bounds.left }},
+                      Bottom: {{ metadata.bounds.bottom }},
+                      Right: {{ metadata.bounds.right }},
+                      Top: {{ metadata.bounds.top }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dimensions</th>
+                    <td>{{ metadata.width }} x {{ metadata.height }}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bands</th>
+                    <td>{{ metadata.count }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="card data-card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Geographic Preview</h5>
+          <p class="text-muted">
+            Bounding box rendered from the GeoTIFF metadata.
+          </p>
+          <div class="map-frame">
+            {% if map_html %}
+              {{ map_html | safe }}
+            {% else %}
+              <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                Map preview will appear after a valid GeoTIFF is available.
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
